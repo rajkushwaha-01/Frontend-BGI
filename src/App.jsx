@@ -1,3 +1,4 @@
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import useStore from './store/useStore';
@@ -10,7 +11,6 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ProductList from './pages/ProductList';
-import ProductDetail from './pages/ProductDetail';
 
 // Consumer Pages
 import Cart from './pages/Cart';
@@ -31,9 +31,6 @@ import DeliveryRoute from './pages/DeliveryRoute';
 
 // Admin Pages
 import AdminDashboard from './pages/AdminDashboard';
-
-// Profile
-import Profile from './pages/Profile';
 
 // ============================================================
 // Protected Route Components
@@ -143,7 +140,6 @@ export default function App() {
             {/* ── Public Routes ──────────────────────────── */}
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<ProductList />} />
-            <Route path="/products/:id" element={<ProductDetail />} />
 
             {/* ── Guest Only Routes ──────────────────────── */}
             <Route
@@ -264,16 +260,6 @@ export default function App() {
                 <RoleRoute roles={['admin']}>
                   <AdminDashboard />
                 </RoleRoute>
-              }
-            />
-
-            {/* ── Profile (all logged in users) ───────────── */}
-            <Route
-              path="/profile"
-              element={
-                <PrivateRoute>
-                  <Profile />
-                </PrivateRoute>
               }
             />
 
