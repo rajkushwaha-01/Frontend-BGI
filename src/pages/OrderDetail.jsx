@@ -5,20 +5,20 @@ import useStore from '../store/useStore';
 import { ordersAPI } from '../api/axios';
 
 const STATUS_STEPS = [
-  { key: 'placed',           icon: '🛍️', label: 'Order Placed' },
-  { key: 'confirmed',        icon: '✅', label: 'Confirmed' },
-  { key: 'packed',           icon: '📦', label: 'Packed' },
+  { key: 'placed', icon: '🛍️', label: 'Order Placed' },
+  { key: 'confirmed', icon: '✅', label: 'Confirmed' },
+  { key: 'packed', icon: '📦', label: 'Packed' },
   { key: 'out_for_delivery', icon: '🛵', label: 'On the Way' },
-  { key: 'delivered',        icon: '🎉', label: 'Delivered' },
+  { key: 'delivered', icon: '🎉', label: 'Delivered' },
 ];
 
 export default function OrderDetail() {
-  const { id }             = useParams();
+  const { id } = useParams();
   const { t, language, user } = useStore();
-  const navigate           = useNavigate();
+  const navigate = useNavigate();
 
-  const [order,     setOrder]     = useState(null);
-  const [loading,   setLoading]   = useState(true);
+  const [order, setOrder] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [cancelling, setCancelling] = useState(false);
   const [cancelReason, setCancelReason] = useState('');
   const [showCancelModal, setShowCancelModal] = useState(false);
@@ -77,9 +77,9 @@ export default function OrderDetail() {
   const currentStepIndex = STATUS_STEPS.findIndex(
     s => s.key === order.status
   );
-  const isCancelled  = order.status === 'cancelled';
-  const isDelivered  = order.status === 'delivered';
-  const canCancel    = ['placed', 'confirmed'].includes(order.status)
+  const isCancelled = order.status === 'cancelled';
+  const isDelivered = order.status === 'delivered';
+  const canCancel = ['placed', 'confirmed'].includes(order.status)
     && user?.role === 'consumer';
 
   return (
@@ -145,7 +145,7 @@ export default function OrderDetail() {
 
                 <div className="space-y-4 relative z-10">
                   {STATUS_STEPS.map((step, i) => {
-                    const isDone    = i <= currentStepIndex;
+                    const isDone = i <= currentStepIndex;
                     const isCurrent = i === currentStepIndex;
 
                     // Find timestamp from history
@@ -167,8 +167,8 @@ export default function OrderDetail() {
                           {isDone
                             ? <span className="text-white text-sm">✓</span>
                             : <span className="text-gray-400 text-sm">
-                                {step.icon}
-                              </span>
+                              {step.icon}
+                            </span>
                           }
                         </div>
                         <div className="flex-1 pt-2">
@@ -215,10 +215,10 @@ export default function OrderDetail() {
                   <strong>Estimated delivery: </strong>
                   {new Date(order.estimatedDelivery).toLocaleDateString(
                     'en-IN', {
-                      weekday: 'long',
-                      day: 'numeric',
-                      month: 'long'
-                    }
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long'
+                  }
                   )}
                 </p>
               </div>
@@ -358,25 +358,31 @@ export default function OrderDetail() {
             <h3 className="font-bold text-gray-800 mb-4">
               👨‍🌾 {t('orders.farmerDetails')}
             </h3>
+
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-primary-100 rounded-full
-                              flex items-center justify-center font-bold
-                              text-primary-700">
+              <div
+                className="w-10 h-10 bg-primary-100 rounded-full
+                 flex items-center justify-center font-bold
+                 text-primary-700"
+              >
                 {order.farmer?.name?.charAt(0)?.toUpperCase()}
               </div>
+
               <div>
                 <p className="font-semibold text-gray-800">
                   {order.farmer?.name}
                 </p>
+
                 <p className="text-xs text-gray-400">
                   {order.farmer?.farmName}
                 </p>
               </div>
             </div>
-            
+
+            <a
               href={`tel:${order.farmer?.phone}`}
               className="flex items-center gap-2 text-sm text-primary-600
-                         font-medium hover:underline"
+               font-medium hover:underline"
             >
               📞 {order.farmer?.phone}
             </a>
@@ -388,17 +394,22 @@ export default function OrderDetail() {
               <h3 className="font-bold text-gray-800 mb-4">
                 🚚 {t('orders.deliveryPerson')}
               </h3>
+
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-blue-100 rounded-full
-                                flex items-center justify-center font-bold
-                                text-blue-700">
+                <div
+                  className="w-10 h-10 bg-blue-100 rounded-full
+                   flex items-center justify-center font-bold
+                   text-blue-700"
+                >
                   {order.deliveryPerson?.name?.charAt(0)?.toUpperCase()}
                 </div>
+
                 <div>
                   <p className="font-semibold text-gray-800">
                     {order.deliveryPerson?.name}
                   </p>
-                  
+
+                  <a
                     href={`tel:${order.deliveryPerson?.phone}`}
                     className="text-sm text-primary-600 hover:underline"
                   >
@@ -408,7 +419,6 @@ export default function OrderDetail() {
               </div>
             </div>
           )}
-
           {/* Consumer Note */}
           {order.consumerNote && (
             <div className="card p-5">
