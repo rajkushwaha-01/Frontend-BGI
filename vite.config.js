@@ -9,5 +9,12 @@ export default defineConfig({
   ],
   server: {
     port: 5173,
+    proxy: {
+      '/api': {
+        target: 'https://bgi-hackthon-backend-final.onrender.com',
+        changeOrigin: true,
+        secure: true
+      }
+    }
   }
 });
