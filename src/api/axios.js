@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Create axios instance
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: 'https://bgi-hackthon-backend-final.onrender.com',
   headers: {
     'Content-Type': 'application/json'
   }
